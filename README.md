@@ -89,6 +89,10 @@ Roma (X) - Choose a column:
 
 - [ ] Single player vs AI player
 
+## Demo
+
+[Link to Video Demo](https://drive.google.com/file/d/1jd9bQudanVBBkbvsVAn4i_52ZRATl1-3/view?usp=sharing)
+
 ## Author
 
 [Roma Ghosh](https://github.com/romag29)
