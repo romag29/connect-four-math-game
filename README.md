@@ -35,15 +35,12 @@ when the board fills up.
 ```bash
 git clone [https://github.com/romag29/connect-four-math-game.git](https://github.com/romag29/connect-four-math-game.git)
 cd connect-four-math-game
+````
 
 ## Usage
 
 Run the program from your terminal or IDE runner. The game will prompt you for player names,
  piece characters, the Math-Gate challenge, and column choices interactively.
-
-```bash
-./backup.sh ~/Documents
-```
 
 ### Example Input and Output
 
