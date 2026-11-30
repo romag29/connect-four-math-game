@@ -23,6 +23,7 @@ public class ConnectFour {
         boolean playerTwo = false;
         boolean changed = false;
         boolean won = false;
+        boolean draw = false;
         String piece = "";
         String currentPlayer = "";
         String outputOne = "Player 1 (X)";
@@ -170,10 +171,27 @@ public class ConnectFour {
             // announcing winner if someone got four in a row
             if (won == true && piece.equals("X")) {
                 IO.println("Player 1 Wins!");
+                break;
             }
             if (won == true && piece.equals("O")) {
                 IO.println("Player 2 Wins!");
+                break;
             }
-        } while (won == false);
+
+            // checking for a draw and ending game if board is full
+            count = 0;
+            for (int r = 0; r < 6; r++) {
+                for (int c = 0; c < 7; c++) {
+                    if (!board[r][c].equals(".")) {
+                        count++;
+                    }
+                }
+            }
+            if (count == 42) {
+                draw = true;
+                IO.println("Game Ends in a Draw!");
+                break;
+            }
+        } while (won == false && draw == false);
     }
 }
