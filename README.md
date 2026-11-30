@@ -45,8 +45,9 @@ Run the program from your terminal or IDE runner. The game will prompt you for p
 ./backup.sh ~/Documents
 ```
 
-## Example Input and Output
+### Example Input and Output
 
+```text
 Welcome to Connect Four!
 1 2 3 4 5 6 7
 . . . . . . .
@@ -75,6 +76,7 @@ Roma (X) - Choose a column:
 . . . . . . .
 . . . . . . .
 . . . X . . .
+```
 
 ## Roadmap
 
