@@ -24,6 +24,7 @@ public class ConnectFour {
         boolean changed = false;
         boolean won = false;
         String piece = "";
+        String currentPlayer = "";
         String outputOne = "Player 1 (X)";
         String outputTwo = "Player 2 (O)";
         int input = 0;
@@ -31,19 +32,59 @@ public class ConnectFour {
 
         // main two-player game loop
         do {
+            // setting active player label and piece before math challenge
+            if (playerOne == true) {
+                currentPlayer = outputOne;
+                piece = "X";
+            }
+            if (playerTwo == true) {
+                currentPlayer = outputTwo;
+                piece = "O";
+            }
+
+            // generating random numbers between 1 and 500 with Math.random()
+            int num1 = (int) (Math.random() * 500) + 1;
+            int num2 = (int) (Math.random() * 500) + 1;
+            int answer = num1 + num2;
+            int userAnswer = Integer.parseInt(
+                    IO.readln(currentPlayer + " - Solve to take your turn: " + num1 + " + " + num2 + " =\n")
+            );
+
+            // skipping turn and alternating to other player if answer is wrong
+            if (userAnswer != answer) {
+                IO.println("Incorrect! Answer was " + answer + ". Turn skipped.");
+                if (playerOne) {
+                    playerOne = false;
+                    playerTwo = true;
+                } else if (playerTwo) {
+                    playerOne = true;
+                    playerTwo = false;
+                }
+
+                // printing board after skipped turn
+                IO.println("1 2 3 4 5 6 7");
+                for (int r = 0; r < 6; r++) {
+                    for (int c = 0; c < 6; c++) {
+                        IO.print(board[r][c] + " ");
+                    }
+                    IO.println(board[r][6]);
+                }
+                continue;
+            }
+
+            IO.println("Correct!");
+
             // prompting current player and dropping piece
             changed = false;
             while (!changed) {
                 if (playerOne == true) {
                     input = Integer.parseInt(IO.readln(outputOne + " - Choose a column:\n"));
-                    piece = "X";
                 }
                 if (playerTwo == true) {
                     input = Integer.parseInt(IO.readln(outputTwo + " - Choose a column:\n"));
-                    piece = "O";
                 }
 
-                // dropping piece into lowest available row and toggling turn
+                // dropping piece into lowest available row and alternating turn
                 if (input > 0 && input < 8) {
                     for (int i = 5; i >= 0; i--) {
                         if (board[i][input - 1].equals(".")) {
@@ -67,27 +108,6 @@ public class ConnectFour {
                     IO.println("Invalid Column");
                     continue;
                 }
-            }
-
-            // checking for a draw and print out the ending statement if so
-            count = 0;
-            for (int r = 0; r < 6; r++) {
-                for (int c = 0; c < 7; c++) {
-                    if (!board[r][c].equals(".")) {
-                        count++;
-                    }
-                }
-            }
-            if (count == 42) {
-                IO.println("1 2 3 4 5 6 7");
-                for (int r = 0; r < 6; r++) {
-                    for (int c = 0; c < 6; c++) {
-                        IO.print(board[r][c] + " ");
-                    }
-                    IO.println(board[r][6]);
-                }
-                IO.println("Game Ends in a Draw!");
-                return;
             }
 
             // checking for vertical winner
