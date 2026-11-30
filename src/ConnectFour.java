@@ -18,51 +18,142 @@ public class ConnectFour {
             IO.println(board[r][6]);
         }
 
-        // setting up two-player turn state
+        // setting up two-player turn and game state
         boolean playerOne = true;
         boolean playerTwo = false;
         boolean changed = false;
+        boolean won = false;
         String piece = "";
         String outputOne = "Player 1 (X)";
         String outputTwo = "Player 2 (O)";
         int input = 0;
+        int count = 0;
 
-        // prompting current player and dropping piece
-        changed = false;
-        while (!changed) {
-            if (playerOne == true) {
-                input = Integer.parseInt(IO.readln(outputOne + " - Choose a column:\n"));
-                piece = "X";
-            }
-            if (playerTwo == true) {
-                input = Integer.parseInt(IO.readln(outputTwo + " - Choose a column:\n"));
-                piece = "O";
-            }
+        // main two-player game loop
+        do {
+            // prompting current player and dropping piece
+            changed = false;
+            while (!changed) {
+                if (playerOne == true) {
+                    input = Integer.parseInt(IO.readln(outputOne + " - Choose a column:\n"));
+                    piece = "X";
+                }
+                if (playerTwo == true) {
+                    input = Integer.parseInt(IO.readln(outputTwo + " - Choose a column:\n"));
+                    piece = "O";
+                }
 
-            // dropping piece into lowest available row and toggling turn
-            if (input > 0 && input < 8) {
-                for (int i = 5; i >= 0; i--) {
-                    if (board[i][input - 1].equals(".")) {
-                        board[i][input - 1] = piece;
-                        changed = true;
-                        if (playerOne) {
-                            playerOne = false;
-                            playerTwo = true;
-                            break;
-                        } else if (playerTwo) {
-                            playerOne = true;
-                            playerTwo = false;
-                            break;
+                // dropping piece into lowest available row and toggling turn
+                if (input > 0 && input < 8) {
+                    for (int i = 5; i >= 0; i--) {
+                        if (board[i][input - 1].equals(".")) {
+                            board[i][input - 1] = piece;
+                            changed = true;
+                            if (playerOne) {
+                                playerOne = false;
+                                playerTwo = true;
+                                break;
+                            } else if (playerTwo) {
+                                playerOne = true;
+                                playerTwo = false;
+                                break;
+                            }
                         }
+                    }
+                }
+
+                // reprompt the current player without toggling turns
+                if (!changed) {
+                    IO.println("Invalid Column");
+                    continue;
+                }
+            }
+
+            // checking for a draw and print out the ending statement if so
+            count = 0;
+            for (int r = 0; r < 6; r++) {
+                for (int c = 0; c < 7; c++) {
+                    if (!board[r][c].equals(".")) {
+                        count++;
+                    }
+                }
+            }
+            if (count == 42) {
+                IO.println("1 2 3 4 5 6 7");
+                for (int r = 0; r < 6; r++) {
+                    for (int c = 0; c < 6; c++) {
+                        IO.print(board[r][c] + " ");
+                    }
+                    IO.println(board[r][6]);
+                }
+                IO.println("Game Ends in a Draw!");
+                return;
+            }
+
+            // checking for vertical winner
+            for (int c = 0; c < 7; c++) {
+                for (int r = 0; r < 3; r++) {
+                    if (board[r][c].equals(piece) &&
+                            board[r + 1][c].equals(piece) &&
+                            board[r + 2][c].equals(piece) &&
+                            board[r + 3][c].equals(piece)) {
+                        won = true;
                     }
                 }
             }
 
-            // reprompt the current player without toggling turns
-            if (!changed) {
-                IO.println("Invalid Column");
-                continue;
+            // checking for horizontal winner
+            for (int r = 0; r < 6; r++) {
+                for (int c = 0; c < 4; c++) {
+                    if (board[r][c].equals(piece) &&
+                            board[r][c + 1].equals(piece) &&
+                            board[r][c + 2].equals(piece) &&
+                            board[r][c + 3].equals(piece)) {
+                        won = true;
+                    }
+                }
             }
-        }
+
+            // check for diagonal winner (right to left)
+            for (int r = 0; r < 3; r++) {
+                for (int c = 0; c < 4; c++) {
+                    if (board[r][c].equals(piece) &&
+                            board[r + 1][c + 1].equals(piece) &&
+                            board[r + 2][c + 2].equals(piece) &&
+                            board[r + 3][c + 3].equals(piece)) {
+                        won = true;
+                    }
+                }
+            }
+
+            // check for diagonal winner (left to right)
+            for (int r = 0; r < 3; r++) {
+                for (int c = 6; c > 2; c--) {
+                    if (board[r][c].equals(piece) &&
+                            board[r + 1][c - 1].equals(piece) &&
+                            board[r + 2][c - 2].equals(piece) &&
+                            board[r + 3][c - 3].equals(piece)) {
+                        won = true;
+                    }
+                }
+            }
+
+            // printing updated board after move
+            IO.println("1 2 3 4 5 6 7");
+            for (int r = 0; r < 6; r++) {
+                for (int c = 0; c < 6; c++) {
+                    IO.print(board[r][c] + " ");
+                }
+                IO.println(board[r][6]);
+            }
+
+            // announcing winner if someone got four in a row
+            if (won == true && piece.equals("X")) {
+                IO.println("Player 1 Wins!");
+            }
+            if (won == true && piece.equals("O")) {
+                IO.println("Player 2 Wins!");
+            }
+        } while (won == false);
     }
 }
