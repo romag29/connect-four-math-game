@@ -18,6 +18,33 @@ public class ConnectFour {
             IO.println(board[r][6]);
         }
 
+        // getting player 1 name and piece
+        String nameOne = IO.readln("Enter Player 1 name:\n").trim();
+        if (nameOne.equals("")) {
+            nameOne = "Player 1";
+        }
+        String pieceOne = IO.readln("Enter " + nameOne + "'s piece character:\n").trim();
+        if (pieceOne.equals("") || pieceOne.equals(".")) {
+            pieceOne = "X";
+        }
+        pieceOne = pieceOne.substring(0, 1);
+
+        // getting player 2 name and piece
+        String nameTwo = IO.readln("Enter Player 2 name:\n").trim();
+        if (nameTwo.equals("")) {
+            nameTwo = "Player 2";
+        }
+        String pieceTwo = IO.readln("Enter " + nameTwo + "'s piece character:\n").trim();
+        if (pieceTwo.equals("") || pieceTwo.equals(".") || pieceTwo.substring(0, 1).equals(pieceOne)) {
+            if (pieceOne.equals("O")) {
+                pieceTwo = "X";
+            } else {
+                pieceTwo = "O";
+            }
+        } else {
+            pieceTwo = pieceTwo.substring(0, 1);
+        }
+
         // setting up two-player turn and game state
         boolean playerOne = true;
         boolean playerTwo = false;
@@ -26,8 +53,8 @@ public class ConnectFour {
         boolean draw = false;
         String piece = "";
         String currentPlayer = "";
-        String outputOne = "Player 1 (X)";
-        String outputTwo = "Player 2 (O)";
+        String outputOne = nameOne + " (" + pieceOne + ")";
+        String outputTwo = nameTwo + " (" + pieceTwo + ")";
         int input = 0;
         int count = 0;
 
@@ -36,11 +63,11 @@ public class ConnectFour {
             // setting active player label and piece before math challenge
             if (playerOne == true) {
                 currentPlayer = outputOne;
-                piece = "X";
+                piece = pieceOne;
             }
             if (playerTwo == true) {
                 currentPlayer = outputTwo;
-                piece = "O";
+                piece = pieceTwo;
             }
 
             // generating random numbers between 1 and 500 with Math.random()
@@ -169,12 +196,12 @@ public class ConnectFour {
             }
 
             // announcing winner if someone got four in a row
-            if (won == true && piece.equals("X")) {
-                IO.println("Player 1 Wins!");
+            if (won == true && piece.equals(pieceOne)) {
+                IO.println(nameOne + " Wins!");
                 break;
             }
-            if (won == true && piece.equals("O")) {
-                IO.println("Player 2 Wins!");
+            if (won == true && piece.equals(pieceTwo)) {
+                IO.println(nameTwo + " Wins!");
                 break;
             }
 
